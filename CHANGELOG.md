@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.0](https://github.com/verana-labs/veranacouncil.org-website/compare/veranacouncil-website-v0.2.0...veranacouncil-website-v0.3.0) (2026-06-06)
+
+
+### Features
+
+* use Space Grotesk for hero and section titles ([a7e95b0](https://github.com/verana-labs/veranacouncil.org-website/commit/a7e95b0e4eccd63030e5d5806cec5b3601aa4af8))
+* use Space Grotesk for hero and section titles ([643ecfd](https://github.com/verana-labs/veranacouncil.org-website/commit/643ecfd99ec16cf187dfa0f6ba3dd2f025bdb040))
+
 ## [0.2.0](https://github.com/verana-labs/veranacouncil.org-website/compare/veranacouncil-website-v0.1.0...veranacouncil-website-v0.2.0) (2026-06-02)
 
 
