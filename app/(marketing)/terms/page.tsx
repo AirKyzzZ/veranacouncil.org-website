@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { LegalContents } from "@/app/components/LegalContents";
+import { PageHero } from "@/app/components/PageHero";
 
 export const metadata: Metadata = {
   title: "Terms",
@@ -6,21 +8,27 @@ export const metadata: Metadata = {
     "Terms of use for veranacouncil.org — the Verana Council's website, member accounts, candidacy application, and admission ballots.",
 };
 
+const SECTIONS = [
+  { id: "candidacy-is-non-binding-membership-is-governed-separately", label: "Candidacy is non-binding; membership is governed separately" },
+  { id: "accounts", label: "Accounts" },
+  { id: "candidacy-submission-and-signing-the-membership-agreement", label: "Candidacy submission, and signing the Membership Agreement" },
+  { id: "admission-ballots-and-the-public-record", label: "Admission ballots and the public record" },
+  { id: "member-content-and-the-directory", label: "Member content and the directory" },
+  { id: "no-offer-or-advice", label: "No offer or advice" },
+  { id: "governance-frameworks-specifications", label: "Governance frameworks & specifications" },
+  { id: "content-license", label: "Content license" },
+  { id: "no-warranty-liability", label: "No warranty; liability" },
+  { id: "governing-law", label: "Governing law" },
+  { id: "changes", label: "Changes" },
+];
+
 export default function TermsPage() {
   return (
     <>
-      <section className="border-b border-rule">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <p className="tag mb-4">Legal</p>
-          <h1 className="display text-4xl sm:text-5xl">Terms of Use</h1>
-          <div className="accent-line mt-6" />
-          <p className="text-xs tracking-wider uppercase text-muted mt-8">
-            <strong className="text-ink">Last updated.</strong> 2026-06-12
-          </p>
-        </div>
-      </section>
+      <PageHero title="Terms of Use" lead="Last updated on 12 June 2026" />
 
-      <article className="prose-body max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <article className="wrap console-band split legal">
+        <div className="prose-body">
         <p>
           This website (<strong>veranacouncil.org</strong>) is operated by the{" "}
           <strong>Verana Council Association (in formation)</strong>,
@@ -33,7 +41,7 @@ export default function TermsPage() {
           site you accept these terms.
         </p>
 
-        <h2>Candidacy is non-binding; membership is governed separately</h2>
+        <h2 id="candidacy-is-non-binding-membership-is-governed-separately">Candidacy is non-binding; membership is governed separately</h2>
         <p>
           These terms govern your use of the website and its account features.
           Submitting a candidacy is a <strong>non-binding expression of
@@ -48,7 +56,7 @@ export default function TermsPage() {
           or off this site.
         </p>
 
-        <h2>Accounts</h2>
+        <h2 id="accounts">Accounts</h2>
         <p>
           Accounts are keyed to a <strong>verified email address</strong>;
           sign-in is passwordless (Google, GitHub, or a one-time emailed code).
@@ -62,7 +70,7 @@ export default function TermsPage() {
           unauthorized access to the service.
         </p>
 
-        <h2>Candidacy submission, and signing the Membership Agreement</h2>
+        <h2 id="candidacy-submission-and-signing-the-membership-agreement">Candidacy submission, and signing the Membership Agreement</h2>
         <p>
           At candidacy you submit a non-binding expression of interest with a
           representation that you are authorized to submit it and that the
@@ -75,7 +83,7 @@ export default function TermsPage() {
           account.
         </p>
 
-        <h2>Admission ballots and the public record</h2>
+        <h2 id="admission-ballots-and-the-public-record">Admission ballots and the public record</h2>
         <p>
           Pre-mainnet admissions are decided through this site&rsquo;s
           provisional ballot mechanism: one ballot per candidate, accept or
@@ -86,7 +94,7 @@ export default function TermsPage() {
           on-chain.
         </p>
 
-        <h2>Member content and the directory</h2>
+        <h2 id="member-content-and-the-directory">Member content and the directory</h2>
         <p>
           Uploading an organization logo grants the Council a non-exclusive,
           revocable license to display it on veranacouncil.org, subject to the
@@ -97,7 +105,7 @@ export default function TermsPage() {
           of admissions remains).
         </p>
 
-        <h2>No offer or advice</h2>
+        <h2 id="no-offer-or-advice">No offer or advice</h2>
         <p>
           Nothing on this site is an offer, solicitation, or investment advice
           regarding the VNA token or any equity. The Council does{" "}
@@ -106,7 +114,7 @@ export default function TermsPage() {
           documentation and the protocol specifications, not this site.
         </p>
 
-        <h2>Governance frameworks &amp; specifications</h2>
+        <h2 id="governance-frameworks-specifications">Governance frameworks &amp; specifications</h2>
         <p>
           The governance frameworks (Network GF, ECS-EGF, Template EGF) live in
           the public governance repository; the specifications are owned and
@@ -115,7 +123,7 @@ export default function TermsPage() {
           repositories, not by these terms.
         </p>
 
-        <h2>Content license</h2>
+        <h2 id="content-license">Content license</h2>
         <p>
           Unless otherwise noted, text on this site is licensed{" "}
           <strong>CC-BY-SA 4.0</strong> and brand assets <strong>CC-BY 4.0</strong>.
@@ -123,7 +131,7 @@ export default function TermsPage() {
           by these licenses.
         </p>
 
-        <h2>No warranty; liability</h2>
+        <h2 id="no-warranty-liability">No warranty; liability</h2>
         <p>
           The site and its account features are provided &ldquo;as is&rdquo;,
           without warranties of any kind to the fullest extent permitted by
@@ -134,7 +142,7 @@ export default function TermsPage() {
           law.
         </p>
 
-        <h2>Governing law</h2>
+        <h2 id="governing-law">Governing law</h2>
         <p>
           While the Council is in formation (stewarded by 2060 OÜ), these terms
           are governed by the laws of <strong>Estonia</strong> and the courts
@@ -144,13 +152,15 @@ export default function TermsPage() {
           country of residence.
         </p>
 
-        <h2>Changes</h2>
+        <h2 id="changes">Changes</h2>
         <p>
           These terms may be updated as the Council is incorporated and the
           service evolves. The <em>Last updated</em> date reflects the most
           recent change; material changes affecting member accounts are
           announced by email.
         </p>
+        </div>
+        <LegalContents sections={SECTIONS} />
       </article>
     </>
   );

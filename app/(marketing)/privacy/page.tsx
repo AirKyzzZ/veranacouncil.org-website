@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { LegalContents } from "@/app/components/LegalContents";
+import { PageHero } from "@/app/components/PageHero";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -6,21 +8,23 @@ export const metadata: Metadata = {
     "How the Verana Council Association (in formation, represented by 2060 OÜ) collects, uses, and retains personal data on veranacouncil.org — accounts, candidacies, ballots — and your rights under the GDPR.",
 };
 
+const SECTIONS = [
+  { id: "data-controller", label: "Data controller" },
+  { id: "what-we-collect-and-why", label: "What we collect and why" },
+  { id: "cookies-and-analytics", label: "Cookies and analytics" },
+  { id: "processors-and-where-data-goes", label: "Processors and where data goes" },
+  { id: "how-long-we-keep-it", label: "How long we keep it" },
+  { id: "your-rights", label: "Your rights" },
+  { id: "changes", label: "Changes" },
+];
+
 export default function PrivacyPage() {
   return (
     <>
-      <section className="border-b border-rule">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <p className="tag mb-4">Legal</p>
-          <h1 className="display text-4xl sm:text-5xl">Privacy Policy</h1>
-          <div className="accent-line mt-6" />
-          <p className="text-xs tracking-wider uppercase text-muted mt-8">
-            <strong className="text-ink">Last updated.</strong> 2026-06-19
-          </p>
-        </div>
-      </section>
+      <PageHero title="Privacy Policy" lead="Last updated on 19 June 2026" />
 
-      <article className="prose-body max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <article className="wrap console-band split legal">
+        <div className="prose-body">
         <p>
           This page explains what personal data the{" "}
           <strong>Verana Council Association (in formation)</strong>,
@@ -42,7 +46,7 @@ export default function PrivacyPage() {
           consent — aggregate usage measurements.
         </p>
 
-        <h2>Data controller</h2>
+        <h2 id="data-controller">Data controller</h2>
         <p>
           The Verana Council Association is in formation. Until incorporation,
           the data controller is <strong>2060 OÜ</strong>, Ahtri tn 12, 10151
@@ -55,7 +59,7 @@ export default function PrivacyPage() {
           <em>&ldquo;Legal:&rdquo;</em>.
         </p>
 
-        <h2>What we collect and why</h2>
+        <h2 id="what-we-collect-and-why">What we collect and why</h2>
 
         <h3>Accounts and sign-in</h3>
         <ul>
@@ -172,7 +176,7 @@ export default function PrivacyPage() {
           logs (IP, user-agent) serve security and rate limiting only.
         </p>
 
-        <h2>Cookies and analytics</h2>
+        <h2 id="cookies-and-analytics">Cookies and analytics</h2>
         <p>
           The only cookie required by the site is the{" "}
           <strong>strictly necessary session cookie</strong> for signed-in
@@ -190,7 +194,7 @@ export default function PrivacyPage() {
           <a href="/cookies">cookie policy</a>.
         </p>
 
-        <h2>Processors and where data goes</h2>
+        <h2 id="processors-and-where-data-goes">Processors and where data goes</h2>
         <ul>
           <li>
             <strong>Google (Analytics)</strong> — Google Analytics 4, only after
@@ -216,7 +220,7 @@ export default function PrivacyPage() {
           third-party marketing platform receives your data.
         </p>
 
-        <h2>How long we keep it</h2>
+        <h2 id="how-long-we-keep-it">How long we keep it</h2>
         <ul>
           <li>
             <strong>Account and member records</strong> — for the life of the
@@ -247,7 +251,7 @@ export default function PrivacyPage() {
           </li>
         </ul>
 
-        <h2>Your rights</h2>
+        <h2 id="your-rights">Your rights</h2>
         <p>Under the GDPR, you may:</p>
         <ul>
           <li>access the personal data we hold about you;</li>
@@ -279,13 +283,15 @@ export default function PrivacyPage() {
           days.
         </p>
 
-        <h2>Changes</h2>
+        <h2 id="changes">Changes</h2>
         <p>
           We update this page when our practices change. The{" "}
           <em>Last updated</em> date reflects the most recent change; prior
           submissions remain governed by the version in force when they were
           sent.
         </p>
+        </div>
+        <LegalContents sections={SECTIONS} />
       </article>
     </>
   );
