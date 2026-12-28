@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FooterMark } from "@/app/components/FooterMark";
 import { CouncilLogo } from "@/app/components/Logo";
 
 type FooterLink = { label: string; href: string };
@@ -94,6 +95,7 @@ export default function Footer() {
             ))}
           </ul>
         </div>
+        <FooterMark />
       </div>
     </footer>
   );
