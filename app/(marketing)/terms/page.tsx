@@ -5,7 +5,7 @@ import { PageHero } from "@/app/components/PageHero";
 export const metadata: Metadata = {
   title: "Terms",
   description:
-    "Terms of use for veranacouncil.org — the Verana Council's website, member accounts, candidacy application, and admission ballots.",
+    "Terms of use for veranacouncil.org: the Verana Council's website, member accounts, candidacy application, and admission ballots.",
 };
 
 const SECTIONS = [
@@ -45,9 +45,9 @@ export default function TermsPage() {
         <p>
           These terms govern your use of the website and its account features.
           Submitting a candidacy is a <strong>non-binding expression of
-          interest</strong> — no document is signed and your organization is not
-          committed. <strong>Membership itself</strong> — rights, obligations,
-          validator duties — is governed only by the binding{" "}
+          interest</strong>: no document is signed and your organization is not
+          committed. <strong>Membership itself</strong> (rights, obligations,
+          validator duties) is governed only by the binding{" "}
           <strong>Council Membership Agreement</strong>, executed from your
           account upon admission and incorporation, together with the
           Verein&rsquo;s statutes. If these terms conflict with those
@@ -61,7 +61,7 @@ export default function TermsPage() {
           Accounts are keyed to a <strong>verified email address</strong>;
           sign-in is passwordless (Google, GitHub, or a one-time emailed code).
           You are responsible for the security of your email and sign-in
-          providers, and for the accuracy of the information you submit — in
+          providers, and for the accuracy of the information you submit, in
           particular the organization details and the authority-to-bind
           attestation made when signing on behalf of an organization.
           Organization managers are responsible for the access they grant to
@@ -74,7 +74,7 @@ export default function TermsPage() {
         <p>
           At candidacy you submit a non-binding expression of interest with a
           representation that you are authorized to submit it and that the
-          information is accurate — no agreement is signed. <strong>Only later,
+          information is accurate. No agreement is signed. <strong>Only later,
           if your organization is admitted</strong>, an authorized signatory
           executes the binding Council Membership Agreement from your account by
           typing their name (an <strong>electronic signature</strong>); we then
@@ -147,8 +147,8 @@ export default function TermsPage() {
           While the Council is in formation (stewarded by 2060 OÜ), these terms
           are governed by the laws of <strong>Estonia</strong> and the courts
           of Tallinn have jurisdiction; upon incorporation, by{" "}
-          <strong>Swiss law</strong> and the courts of the Verein&rsquo;s seat
-          — in both cases without prejudice to mandatory protections of your
+          <strong>Swiss law</strong> and the courts of the Verein&rsquo;s seat,
+          in both cases without prejudice to mandatory protections of your
           country of residence.
         </p>
 
