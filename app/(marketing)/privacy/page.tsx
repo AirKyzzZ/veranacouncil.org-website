@@ -21,7 +21,7 @@ const SECTIONS = [
 export default function PrivacyPage() {
   return (
     <>
-      <PageHero title="Privacy Policy" lead="Last updated on 19 June 2026" />
+      <PageHero title="Privacy Policy" lead="Last updated on 30 December 2026" />
 
       <article className="wrap console-band split legal">
         <div className="prose-body">
