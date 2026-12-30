@@ -1,6 +1,11 @@
-export function Steps({ steps }: { steps: { title: string; text: React.ReactNode }[] }) {
+type StepsProps = {
+  steps: { title: string; text: React.ReactNode }[];
+  className?: string;
+};
+
+export function Steps({ steps, className = "" }: StepsProps) {
   return (
-    <ol className="steps">
+    <ol className={`steps ${className}`}>
       {steps.map((s, i) => (
         <li key={s.title}>
           <span className="display h2 steps-number" aria-hidden="true">

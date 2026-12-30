@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { visitorIsMember } from "@/app/lib/authz";
 import { db } from "@/app/lib/db";
 import { loadSeatSummary } from "@/app/lib/seats";
 import SeatBoard from "@/app/components/SeatBoard";
@@ -17,12 +18,13 @@ function websiteLabel(url: string) {
 }
 
 export default async function MembersPage() {
-  const [summary, observers] = await Promise.all([
+  const [summary, observers, isMember] = await Promise.all([
     loadSeatSummary(),
     db.member.findMany({
       where: { membership: { status: "active", listed: true, track: "observer" } },
       orderBy: { createdAt: "asc" },
     }),
+    visitorIsMember(),
   ]);
 
   return (
@@ -38,9 +40,11 @@ export default async function MembersPage() {
           </p>
           {summary.remaining > 0 && (
             <div className="actions top-actions">
-              <Link href="/apply" className="btn btn-primary">
-                Apply for a seat
-              </Link>
+              {!isMember && (
+                <Link href="/apply" className="btn btn-primary">
+                  Apply for a seat
+                </Link>
+              )}
               <Link href="/join" className="link">
                 What a seat involves
               </Link>
@@ -75,7 +79,7 @@ export default async function MembersPage() {
                     <span>
                       <span className="display block text-2xl">{m.legalName}</span>
                       {m.website && (
-                        <a href={m.website} rel="noopener noreferrer" className="link break-all">
+                        <a href={m.website} target="_blank" rel="noopener noreferrer" className="link break-all">
                           {websiteLabel(m.website)}
                         </a>
                       )}

@@ -81,7 +81,7 @@ export default async function WorkingGroupPage({
             <>
               {(joined || lead) && wg.schedule.meetLink && (
                 <p className="mb-6">
-                  <a href={wg.schedule.meetLink} rel="noopener" className="btn btn-primary">
+                  <a href={wg.schedule.meetLink} target="_blank" rel="noopener" className="btn btn-primary">
                     Join the meeting (Google Meet)
                   </a>
                 </p>
@@ -162,7 +162,7 @@ export default async function WorkingGroupPage({
             <div>
               <dt>Shared documents</dt>
               <dd>
-                <a href={wg.link} rel="noopener" className="link link-block">
+                <a href={wg.link} target="_blank" rel="noopener" className="link link-block">
                   Group space
                 </a>
               </dd>
@@ -215,7 +215,7 @@ export default async function WorkingGroupPage({
                       </pre>
                       {gh && (
                         <p className="mt-3">
-                          <a href={gh} rel="noopener" className="link link-block">
+                          <a href={gh} target="_blank" rel="noopener" className="link link-block">
                             Published record on GitHub ↗
                           </a>
                         </p>

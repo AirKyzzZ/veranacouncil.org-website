@@ -52,7 +52,7 @@ function FootLink({ label, href }: FooterLink) {
       </Link>
     );
   return (
-    <a href={href} rel="noopener" className="foot-link">
+    <a href={href} target="_blank" rel="noopener" className="foot-link">
       {label}
     </a>
   );
@@ -82,7 +82,7 @@ export default function Footer() {
         <div className="foot-legal">
           <p>
             © Verana Council Association (in formation, stewarded by{" "}
-            <a href="https://2060.io" rel="noopener" className="underline underline-offset-4">
+            <a href="https://2060.io" target="_blank" rel="noopener" className="underline underline-offset-4">
               2060 OÜ
             </a>
             )

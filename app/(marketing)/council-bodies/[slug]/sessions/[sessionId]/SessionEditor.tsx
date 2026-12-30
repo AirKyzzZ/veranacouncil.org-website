@@ -68,7 +68,7 @@ export default function SessionEditor({
           <span className="badge badge-amber">Draft</span>
         )}
         {publishedUrl && (
-          <a href={publishedUrl} rel="noopener" className="text-sm link">
+          <a href={publishedUrl} target="_blank" rel="noopener" className="text-sm link">
             Record on GitHub ↗
           </a>
         )}
@@ -108,7 +108,7 @@ export default function SessionEditor({
         name="notesMd"
         defaultValue={notesMd}
         rows={18}
-        className="mt-3 w-full font-mono text-sm"
+        className="field mt-3 font-mono text-sm"
         placeholder={"## Agenda\n\n## Discussion\n\n## Decisions\n\n## Action items"}
       />
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { visitorIsMember } from "@/app/lib/authz";
 import { db } from "@/app/lib/db";
 import { loadSeatSummary } from "@/app/lib/seats";
 import { GOV_DOCS } from "@/app/lib/governance";
@@ -18,12 +19,13 @@ export const metadata: Metadata = {
 };
 
 export default async function JoinPage() {
-  const [seats, holders] = await Promise.all([
+  const [seats, holders, isMember] = await Promise.all([
     loadSeatSummary(),
     db.member.findMany({
       where: { membership: { status: "active", listed: true, track: "founding_member" } },
       select: { legalName: true },
     }),
+    visitorIsMember(),
   ]);
   const only = seats.seated === 1 ? holders[0]?.legalName : undefined;
   const open = seats.remaining > 0;
@@ -42,7 +44,7 @@ export default async function JoinPage() {
           text: "It is a non-binding expression of interest. Nothing is signed.",
         }}
       >
-        {open && (
+        {open && !isMember && (
           <Link href="/apply" className="btn btn-primary">
             Start an application
           </Link>
@@ -111,7 +113,7 @@ export default async function JoinPage() {
               vote.
             </p>
             <p>
-              <a href={GOV_DOCS.onboardingPdf} rel="noopener" className="link">
+              <a href={GOV_DOCS.onboardingPdf} target="_blank" rel="noopener" className="link">
                 One-page summary for your team (PDF)
               </a>
             </p>
@@ -180,40 +182,39 @@ export default async function JoinPage() {
       </section>
 
       <section id="admission" className="wrap band">
-        <div className="aside-left">
-          <h2 className="display h2">How a seat is filled</h2>
-          <Steps
-            steps={[
-              {
-                title: "Apply",
-                text: "Sign in and send the form. Your application is not published.",
-              },
-              {
-                title: "Review",
-                text: "Until incorporation, the steward checks the application. After that, the Membership & Seats Committee does. The review does not admit you.",
-              },
-              {
-                title: "Ballot",
-                text: (
-                  <>
-                    Seated members have up to 14 days. Two-thirds of them must accept, so a
-                    missing vote counts against you.
-                    {only && ` Today ${only} is the only member, so its vote decides alone.`} The{" "}
-                    <Link href="/news" className="link">
-                      public record
-                    </Link>{" "}
-                    shows the result with your sector and region. It names you only if you
-                    are accepted.
-                  </>
-                ),
-              },
-              {
-                title: "Seat",
-                text: "Your legal team reviews the Council Membership Agreement before anyone signs. The founding General Assembly ratifies every seating made before incorporation.",
-              },
-            ]}
-          />
-        </div>
+        <h2 className="display h2 head">How a seat is filled</h2>
+        <Steps
+          className="steps-row"
+          steps={[
+            {
+              title: "Apply",
+              text: "Sign in and send the form. Your application is not published.",
+            },
+            {
+              title: "Review",
+              text: "Until incorporation, the steward checks the application. After that, the Membership & Seats Committee does. The review does not admit you.",
+            },
+            {
+              title: "Ballot",
+              text: (
+                <>
+                  Seated members have up to 14 days. Two-thirds of them must accept, so a
+                  missing vote counts against you.
+                  {only && ` Today ${only} is the only member, so its vote decides alone.`} The{" "}
+                  <Link href="/news" className="link">
+                    public record
+                  </Link>{" "}
+                  shows the result with your sector and region. It names you only if you
+                  are accepted.
+                </>
+              ),
+            },
+            {
+              title: "Seat",
+              text: "Your legal team reviews the Council Membership Agreement before anyone signs. The founding General Assembly ratifies every seating made before incorporation.",
+            },
+          ]}
+        />
       </section>
 
       <section id="observers" className="wrap band">
@@ -250,7 +251,7 @@ export default async function JoinPage() {
             : "You can still write to the Council."
         }
       >
-        {open && (
+        {open && !isMember && (
           <Link href="/apply" className="btn btn-primary">
             Start an application
           </Link>

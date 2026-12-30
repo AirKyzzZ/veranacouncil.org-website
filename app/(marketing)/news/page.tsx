@@ -66,7 +66,7 @@ export default async function NewsPage() {
                     <div>
                       <p className="display h3">
                         {e.url ? (
-                          <a href={e.url} rel="noopener" className="record-link">
+                          <a href={e.url} target="_blank" rel="noopener" className="record-link">
                             {title}
                           </a>
                         ) : (

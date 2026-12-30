@@ -39,7 +39,7 @@ export default async function SeatBoard({
                 )}
                 <span className="display h3">
                   {m.website ? (
-                    <a href={m.website} rel="noopener noreferrer" className="record-link">
+                    <a href={m.website} target="_blank" rel="noopener noreferrer" className="record-link">
                       {m.legalName}
                     </a>
                   ) : (

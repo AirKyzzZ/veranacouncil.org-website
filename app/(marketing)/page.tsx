@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { visitorIsMember } from "@/app/lib/authz";
 import { db } from "@/app/lib/db";
 import { loadSeatSummary } from "@/app/lib/seats";
 import { Scene } from "@/app/components/Scene";
@@ -16,13 +17,14 @@ const LIMITS: { title: string; rule: RuleId }[] = [
 ];
 
 export default async function HomePage() {
-  const [seats, holders] = await Promise.all([
+  const [seats, holders, isMember] = await Promise.all([
     loadSeatSummary(),
     db.member.findMany({
       where: { membership: { status: "active", listed: true, track: "founding_member" } },
       orderBy: { membership: { seatedAt: "asc" } },
       select: { legalName: true },
     }),
+    visitorIsMember(),
   ]);
   const taken = seats.seated === 1 ? "One seat is taken" : `${seats.seated} seats are taken`;
   const open = seats.remaining === 1 ? "one is open" : `${seats.remaining} are open`;
@@ -70,7 +72,7 @@ export default async function HomePage() {
             </span>
           </p>
           <p className="actions ground-more">
-            <a href="https://verana.io" rel="noopener" className="btn btn-secondary">
+            <a href="https://verana.io" target="_blank" rel="noopener" className="btn btn-secondary">
               See how Verana works
             </a>
           </p>
@@ -219,7 +221,7 @@ export default async function HomePage() {
           <ul className="display h1 cannot-lines">
             {LIMITS.map((l) => (
               <li key={l.rule} className="reveal">
-                <a href={ruleHref(l.rule)} rel="noopener">
+                <a href={ruleHref(l.rule)} target="_blank" rel="noopener">
                   {l.title}
                 </a>
               </li>
@@ -276,7 +278,7 @@ export default async function HomePage() {
             </p>
           </div>
           <div className="actions apply-actions">
-            {seats.remaining > 0 && (
+            {seats.remaining > 0 && !isMember && (
               <Link href="/apply" className="btn btn-primary">
                 Start an application
               </Link>

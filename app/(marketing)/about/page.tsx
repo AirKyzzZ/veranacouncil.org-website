@@ -67,7 +67,7 @@ export default function AboutPage() {
               Council approval. <Rule id="NGF-PRIN-3" />
             </p>
             <p>
-              <a href="https://verana.io" rel="noopener" className="link link-block">
+              <a href="https://verana.io" target="_blank" rel="noopener" className="link link-block">
                 See how Verana works
               </a>
             </p>

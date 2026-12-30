@@ -127,7 +127,7 @@ export default async function GovernancePage() {
               Every ecosystem’s own rules will have to respect it.
             </p>
           </div>
-          <a href={GOV_DOCS.networkGf} rel="noopener" className="btn btn-primary">
+          <a href={GOV_DOCS.networkGf} target="_blank" rel="noopener" className="btn btn-primary">
             Network Governance Framework
           </a>
         </div>
@@ -139,7 +139,7 @@ export default async function GovernancePage() {
               <p>{d.text}</p>
               <p className="doc-links">
                 {d.links.map((l) => (
-                  <a key={l.href} href={l.href} rel="noopener" className="link">
+                  <a key={l.href} href={l.href} target="_blank" rel="noopener" className="link">
                     {l.label}
                   </a>
                 ))}

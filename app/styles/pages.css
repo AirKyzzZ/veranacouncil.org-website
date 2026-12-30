@@ -409,6 +409,21 @@
     .aside-left {
       grid-template-columns: repeat(12, minmax(0, 1fr));
     }
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: 2rem;
+    }
+    .steps-row li {
+      display: block;
+    }
+    .steps-row li:last-child {
+      border-bottom: 0;
+    }
+    .steps-row .steps-number {
+      display: block;
+      margin-bottom: 1rem;
+    }
     .aside-left > :first-child {
       grid-column: 1 / 6;
     }

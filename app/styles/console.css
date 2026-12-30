@@ -108,6 +108,25 @@
     padding-block: 1.25rem 1.5rem;
     border-top: 1px solid var(--color-rule);
   }
+  .wg-tile > summary {
+    position: relative;
+    padding-right: 2.5rem;
+  }
+  .wg-tile > summary::after {
+    content: "";
+    position: absolute;
+    top: 0.375rem;
+    right: 0.375rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    rotate: 45deg;
+  }
+  .wg-tile[open] > summary::after {
+    top: 0.625rem;
+    rotate: 225deg;
+  }
 
   .sheet {
     width: 100%;
@@ -373,22 +392,22 @@
     font-size: 0.875rem;
     line-height: 1.6;
   }
-  .agreement-prose :is(h1, h2, h3) {
+  .agreement-prose :is(h4, h5, h6) {
     margin: 1.25em 0 0.4em;
     font-family: var(--font-display);
     font-weight: 400;
     line-height: 1.25;
   }
-  .agreement-prose h1 {
+  .agreement-prose h4 {
     font-size: 1.5rem;
   }
-  .agreement-prose h2 {
+  .agreement-prose h5 {
     font-size: 1.25rem;
   }
-  .agreement-prose h3 {
+  .agreement-prose h6 {
     font-size: 1.0625rem;
   }
-  .agreement-prose :is(h1, h2):first-child {
+  .agreement-prose :is(h4, h5):first-child {
     margin-top: 0;
   }
   .agreement-prose p {

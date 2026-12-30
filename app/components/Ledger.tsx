@@ -42,7 +42,7 @@ export function Rule({ id }: { id: RuleId }) {
   return (
     <a
       href={ruleHref(id)}
-      rel="noopener"
+      target="_blank" rel="noopener"
       className="rule-ref"
       title="Network Governance Framework, draft 0.4"
     >
