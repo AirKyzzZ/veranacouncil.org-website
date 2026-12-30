@@ -22,8 +22,8 @@ export default function ContactPage() {
           <div>
             <dt className="display h3">Who you are talking to</dt>
             <dd>
-              Verana Council Association, in formation, represented by 2060&nbsp;OÜ. Ahtri tn
-              12, 10151 Tallinn, Estonia. Registry code 16853041. The Council has no registration
+              Verana Council Association, in formation, represented by 2060&nbsp;OÜ. Narva mnt
+              5, 10117 Tallinn, Estonia. Registry code 16853041. The Council has no registration
               of its own until it is incorporated.
             </dd>
           </div>
