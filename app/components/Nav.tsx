@@ -35,6 +35,10 @@ export default function Nav() {
       .catch(() => setMe({ user: null, actions: [], isMember: false }));
   }, [pathname]);
 
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-member", !!me?.isMember);
+  }, [me]);
+
   useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
@@ -60,10 +64,13 @@ export default function Nav() {
     };
     const wide = window.matchMedia("(min-width: 64rem)");
     const onWide = () => wide.matches && setOpen(false);
+    const behind = document.querySelectorAll<HTMLElement>("main, .site-footer");
+    behind.forEach((el) => (el.inert = true));
     document.documentElement.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
     wide.addEventListener("change", onWide);
     return () => {
+      behind.forEach((el) => (el.inert = false));
       document.documentElement.style.overflow = "";
       window.removeEventListener("keydown", onKey);
       wide.removeEventListener("change", onWide);

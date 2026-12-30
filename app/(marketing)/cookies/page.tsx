@@ -30,7 +30,7 @@ export default function CookiesPage() {
         <ul>
           <li>
             <strong>Consent preference</strong>: your choice from the cookie
-            banner is stored under <code>vf-cookie-consent</code> in your
+            banner is stored under <code>vc-cookie-consent</code> in your
             browser&rsquo;s <code>localStorage</code>. It is not a cookie, is not
             transmitted to any server, and is scoped to this site only.
           </li>

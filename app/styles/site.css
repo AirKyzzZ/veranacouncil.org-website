@@ -219,6 +219,9 @@
     gap: 0 1.75rem;
   }
 
+  [data-member] .site-footer li:has([href="/apply"]) {
+    display: none;
+  }
   .foot-mark {
     margin-top: 2.5rem;
     overflow: hidden;
@@ -289,7 +292,7 @@
     white-space: nowrap;
   }
   body:has(.consent) {
-    padding-bottom: 8rem;
+    padding-bottom: 8.875rem;
   }
 
   @media (pointer: coarse) {
