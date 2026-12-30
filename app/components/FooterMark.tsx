@@ -31,7 +31,7 @@ export function FooterMark() {
 
   return (
     <div ref={mark} className="foot-mark" data-risen={risen} aria-hidden="true">
-      <svg viewBox="0 0 2784 694">
+      <svg viewBox="0 0 2784 680">
         {LETTERS.map((d, i) => (
           <path key={i} d={d} className="foot-letter" style={{ "--i": i } as CSSProperties} />
         ))}
