@@ -132,7 +132,11 @@ export default function LeadConsole({
           </p>
         )}
 
-        <form action={saveAction} className="mt-4 max-w-md">
+        <form
+          key={schedule && `${schedule.startsAt} ${schedule.timezone} ${schedule.rrule}`}
+          action={saveAction}
+          className="mt-4 max-w-md"
+        >
           <input type="hidden" name="wgId" value={wgId} />
           <div className="form-field">
             <label htmlFor="wg-firstAt">First (or reference) meeting</label>
