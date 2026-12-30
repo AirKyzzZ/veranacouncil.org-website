@@ -1,6 +1,7 @@
 @layer components {
   .band {
     padding-block: calc(var(--space-section) / 2);
+    scroll-margin-top: calc(var(--space-section) / -2);
   }
   .split > *,
   .lined > *,

@@ -99,6 +99,7 @@
   }
   .ground + .band {
     padding-top: var(--space-section);
+    scroll-margin-top: calc(max(var(--space-section), var(--nav-h) + 1rem) * -1);
   }
 
   .ground-more {
@@ -290,6 +291,7 @@
   .band-tint {
     margin-top: calc(var(--space-section) / 2);
     padding-block: var(--space-section);
+    scroll-margin-top: calc(max(var(--space-section), var(--nav-h) + 1rem) * -1);
     background: var(--color-surface-2);
   }
   .apply {
